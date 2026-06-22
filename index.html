@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Менің Портфолиом</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        /* --- Навигация --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: #fff;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #008B9F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border: 3px solid #008B9F;
+            border-radius: 50%;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #000;
+            font-size: 15px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: #CC8E5E;
+        }
+
+        /* --- Ортақ бөлім стильдері --- */
+        .section-padding {
+            padding: 100px 10%;
+        }
+
+        .bg-light {
+            background-color: #f9fbfd;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            color: #000;
+            margin-bottom: 40px;
+        }
+
+        .section-title span {
+            color: #008B9F;
+        }
+
+        /* --- Басты бет (Hero) --- */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 120px 10% 60px;
+            min-height: 100vh;
+        }
+
+        .hero-text {
+            max-width: 50%;
+        }
+
+        .welcome-text {
+            font-size: 20px;
+            color: #4CB5D6;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            line-height: 1.2;
+            color: #008B9F;
+            margin-bottom: 20px;
+        }
+
+        .highlight-name {
+            color: #008B9F;
+        }
+
+        .highlight-role {
+            color: #CC8E5E;
+        }
+
+        .description {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .see-more {
+            color: #008B9F;
+            text-decoration: none;
+        }
+
+        /* Батырмалар */
+        .buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: 0.3s;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #008B9F;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 139, 159, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #006f80;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #008B9F;
+            border: 2px solid #4CB5D6;
+        }
+
+        .btn-secondary:hover {
+            background-color: #4CB5D6;
+            color: #fff;
+        }
+
+        /* Сурет бөлігі */
+        .hero-image {
+            width: 45%;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 350px;
+            height: 400px;
+        }
+
+        .bg-shape {
+            position: absolute;
+            bottom: -15px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            background-color: #A0DBEE;
+            border-bottom-left-radius: 150px;
+            z-index: 1;
+        }
+
+        .image-wrapper img {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-bottom-left-radius: 150px;
+            z-index: 2;
+        }
+
+        /* --- Мен туралы --- */
+        .about-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* --- Дағдылар --- */
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .skill-box {
+            background-color: #fff;
+            border: 2px solid #A0DBEE;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #008B9F;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .skill-box:hover {
+            background-color: #008B9F;
+            color: #fff;
+            transform: translateY(-5px);
+        }
+
+        /* --- Жобалар --- */
+        .projects-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .project-card {
+            background-color: #f9fbfd;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            border-left: 5px solid #CC8E5E;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .project-card h3 {
+            color: #008B9F;
+            margin-bottom: 10px;
+        }
+
+        /* --- Байланыс --- */
+        .contact-info {
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #008B9F;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        footer .highlight-name {
+            color: #FFD700;
+        }
+
+        /* --- Адаптивтілік (телефондар үшін) --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 150px;
+            }
+
+            .hero-text {
+                max-width: 100%;
+                margin-bottom: 50px;
+            }
+
+            .hero-image {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">S</div>
+        <nav>
+            <ul>
+                <li><a href="#home" class="active"><i class="fas fa-home"></i> Басты бет</a></li>
+                <li><a href="#about"><i class="fas fa-user"></i> Мен туралы</a></li>
+                <li><a href="#skills"><i class="fas fa-star"></i> Дағдылар</a></li>
+                <li><a href="#projects"><i class="fas fa-briefcase"></i> Жобалар</a></li>
+                <li><a href="#contact"><i class="fas fa-phone-alt"></i> Байланыс</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-text">
+                <p class="welcome-text">Менің сайтыма қош келдіңіз</p>
+                <h1>Сәлем, мен <span class="highlight-name">Батыр</span>,<br> <span class="highlight-role">UI UX
+                        Дизайнермін.</span></h1>
+
+                <p class="description">
+                    Мен мақсатты әрі дарынды студентпін. Қазіргі таңда Asian School of Management and Technology оқу
+                    орнында бакалавр дәрежесінде оқып жатырмын. <a href="#about" class="see-more">Толығырақ..</a>
+                </p>
+
+                <div class="buttons">
+                    <a href="#contact" class="btn btn-primary">Мені жұмысқа ал !</a>
+                    <a href="#projects" class="btn btn-secondary">Жобаларымды көру</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-wrapper">
+                    <div class="bg-shape"></div>
+                    <img src="profile.jpg" alt="Менің суретім">
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section-padding">
+            <h2 class="section-title">Мен <span>туралы</span></h2>
+            <div class="about-content">
+                <p>Мен веб-дизайн мен қолданушы интерфейсін (UI/UX) жасауға қатты қызығамын. Әрбір жобамда адамдарға
+                    ыңғайлы әрі көз тартарлық дизайн жасауға тырысамын. Сонымен қатар HTML және CSS тілдерін меңгеріп
+                    жатырмын.</p>
+            </div>
+        </section>
+
+        <section id="skills" class="section-padding bg-light">
+            <h2 class="section-title">Менің <span>дағдыларым</span></h2>
+            <div class="skills-container">
+                <div class="skill-box">UI/UX Дизайн (Figma)</div>
+                <div class="skill-box">HTML5 & CSS3</div>
+                <div class="skill-box">Адаптивті дизайн</div>
+                <div class="skill-box">Графикалық дизайн</div>
+            </div>
+        </section>
+
+        <section id="projects" class="section-padding">
+            <h2 class="section-title">Менің <span>жобаларым</span></h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Мобильді қосымша дизайны</h3>
+                    <p>Figma-да жасалған тамақ жеткізу қосымшасының макеті.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Портфолио веб-сайты</h3>
+                    <p>Осы көріп отырған сайт. HTML мен CSS арқылы кодталған.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section-padding bg-light">
+            <h2 class="section-title">Менімен <span>байланыс</span></h2>
+            <div class="contact-info">
+                <p>Егер менің жұмыстарым ұнаса, хабарласыңыз!</p>
+                <a href="mailto:email@example.com" class="btn btn-primary">Электрондық пошта жазу</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <span class="highlight-name">[Сенің Атың]</span>. Барлық құқықтар қорғалған.</p>
+    </footer>
+
+    <img src="чад.jpg" alt="Менің суретім">
+
+</body>
+
+</html>
